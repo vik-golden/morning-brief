@@ -1,7 +1,7 @@
 # 05. Topic carousel
 
 Date: 2026-12-20
-Commit: not yet committed
+Commit: 44d0410
 
 > Drafted by Claude from our working session. Rewrite in your own words.
 
