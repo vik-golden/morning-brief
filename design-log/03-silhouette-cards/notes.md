@@ -1,7 +1,7 @@
 # 03. Silhouette cards
 
 Date: 2026-12-20
-Commit: not yet committed (draft page in `explorations/silhouette-cards/`)
+Commit: `9af96ef` (draft page in `explorations/silhouette-cards/`)
 
 > Drafted by Claude from our working session. Rewrite in your own words.
 
