@@ -18,7 +18,7 @@ Commit: 82a9a0b
 
 **Didn't work:** Not yet known. Not tested with people. Not checked with a real lock screen, headset or car, a screen reader, reduced motion, 200% text, a touch device, or the loading, offline and stale states.
 
-**Need to push on:** _Your words._
+**Need to push on:** make the prioritization integration more clear. communicate that order operates like a scale. On player screen, bring elements together for less division, more cohesion. Explore background elements and motion, emphasis on words during speech for easy follow along if user has app open.
 
 **Decided:** Skip buttons instead of a scrubber, since dragging doesn't fit hands-free listening. Still open: real audio, the sample copy, whether the picture should move while listening, how a story's source and original are shown, and what the screen does when the brief can't load.
 
