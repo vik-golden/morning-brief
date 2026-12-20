@@ -17,7 +17,7 @@ Commit: `9af96ef` (draft page in `explorations/silhouette-cards/`)
 - Arms raised straight up read as antlers; a V shape reads as cheering.
 - Clouds were flat blobs until curls and holes were cut through them.
 
-**Need to push on:** _Your words._ the style feels immature and visual elements emphasize details that don't matter. Explore alternate direction
+**Need to push on:** The style feels immature and visual elements emphasize details that don't matter. Explore alternate direction
 
 **Decided:** Not in the app yet. Still open: motion, the carousel itself, the other ten topics, and testing whether scenes lead to more thoughtful choices or just slower ones.
 
