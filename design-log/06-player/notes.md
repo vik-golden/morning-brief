@@ -1,7 +1,7 @@
 # 06. Player
 
 Date: 2026-12-20
-Commit: not yet committed
+Commit: 82a9a0b
 
 > Drafted by Claude from our working session. Rewrite in your own words.
 
