@@ -1,8 +1,7 @@
-import Check from '@mui/icons-material/Check'
 import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
 import Typography from '@mui/material/Typography'
 import { MIN_TOPICS, TOPICS } from '../data'
+import TopicCard from './TopicCard'
 
 type Props = {
   selected: string[]
@@ -19,33 +18,31 @@ export default function TopicsStep({ selected, onToggle }: Props) {
       <Typography color="textSecondary" sx={{ mb: 3 }}>
         Pick the topics for your morning brief. You can change these any time.
       </Typography>
-      <Box role="group" aria-label="Topics" sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
-        {TOPICS.map(({ id, label, icon: Icon }) => {
-          const isSelected = selected.includes(id)
-          return (
-            <Chip
-              key={id}
-              label={label}
-              clickable
-              onClick={() => onToggle(id)}
-              variant={isSelected ? 'filled' : 'outlined'}
-              color={isSelected ? 'secondary' : 'default'}
-              icon={isSelected ? <Check /> : <Icon />}
-              aria-pressed={isSelected}
-              sx={{
-                ...(isSelected && {
-                  // Selected chips turn squarer, so selection shows in shape as well as color.
-                  borderRadius: '12px',
-                  bgcolor: 'secondary.light',
-                  color: 'secondary.dark',
-                  borderColor: 'transparent',
-                  '& .MuiChip-icon': { color: 'secondary.dark' },
-                  '&:hover': { bgcolor: 'secondary.light' },
-                }),
-              }}
-            />
-          )
-        })}
+      <Box
+        role="group"
+        aria-label="Topics"
+        // Bleeds to the screen edges so the next card peeks in, showing there is more to scroll.
+        sx={{
+          display: 'flex',
+          gap: 2,
+          overflowX: 'auto',
+          scrollSnapType: 'x mandatory',
+          mx: { xs: -2, sm: -3 },
+          px: { xs: 2, sm: 3 },
+          scrollPaddingInline: { xs: 2, sm: 3 },
+          pt: 1.5,
+          pb: 2,
+        }}
+      >
+        {TOPICS.map((topic, i) => (
+          <TopicCard
+            key={topic.id}
+            topic={topic}
+            index={i}
+            selected={selected.includes(topic.id)}
+            onToggle={() => onToggle(topic.id)}
+          />
+        ))}
       </Box>
       <Typography role="status" variant="body2" color="textSecondary" sx={{ mt: 3 }}>
         {remaining > 0

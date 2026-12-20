@@ -29,6 +29,16 @@ async function story({ page, still, gif, tap, drag, pause }) {
     for (const topic of PICKS) await tap(button(topic))
   })
   await still('1-topics')
+  // Only the carousel design scrolls sideways; show the cards that have art.
+  const group = page.getByRole('group', { name: 'Topics' })
+  if (await group.evaluate((el) => el.scrollWidth > el.clientWidth)) {
+    await button('Business & markets').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(400)
+    await still('1b-carousel-business')
+    await button('Weather').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(400)
+    await still('1c-carousel-weather')
+  }
   await tap(button('Continue'))
 
   await still('2-priorities')

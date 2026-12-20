@@ -18,7 +18,7 @@ Commit: not yet committed (draft page in `explorations/silhouette-cards/`)
 - "Hands go up" had no match in the library's business figures, so it became "Busy floor": one person on a phone, one with a laptop.
 - A soft fill under the chart line left a hard edge at the card's side, so it was removed.
 
-**Need to push on:** _Your words._
+**Need to push on:** how easily the user can edit selections.
 
 **Decided:** This direction over iteration 03. Still open: final colors, motion, the carousel, the other ten topics, and testing with people.
 
