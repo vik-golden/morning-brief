@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Silhouette cards · draft</title>
+    <style>
+      body {
+        margin: 0;
+        background: #1d1b20;
+        color: #f3edf7;
+        font-family: Roboto, system-ui, sans-serif;
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      h1 {
+        font-size: 28px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      .lede {
+        color: #cac4d0;
+        line-height: 1.5;
+        margin: 0 0 16px;
+        max-width: 62ch;
+      }
+      h2 {
+        font-size: 20px;
+        font-weight: 500;
+        margin: 40px 0 16px;
+      }
+      .beats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      figure {
+        margin: 0;
+        width: 248px;
+      }
+      .card {
+        aspect-ratio: 300 / 460;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #000;
+      }
+      .card svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      figcaption {
+        margin-top: 10px;
+        color: #cac4d0;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      figcaption b {
+        display: block;
+        color: #f3edf7;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Silhouette cards</h1>
+      <p class="lede">
+        First draft for iteration 3. Two topics, three beats each, in the spirit of cut-out shadow
+        animation. Stills only, to agree on the look and the story before anything moves.
+      </p>
+      <div id="scenes"></div>
+    </main>
+    <script type="module" src="./scenes.js"></script>
+  </body>
+</html>

@@ -92,6 +92,14 @@ Plain, warm and short. Sentence case. No exclamation marks, jargon or filler. Bu
 
 Run `npm run build` and `npm run lint`, then check it at phone width in a browser: keyboard only, reduced motion, and the failure states. Say what you could not check.
 
+## Design log
+
+`design-log/` records how the design evolved, for a portfolio. See `design-log/README.md`.
+
+- After a change that alters what people see or do, ask whether to log it as an iteration.
+- Before replacing or discarding an approach, offer to capture it first.
+- Record only what really happened. Leave the owner's reasons for them to write, and mark drafts as drafts.
+
 ## Sources
 
 - Material 3: https://m3.material.io/
