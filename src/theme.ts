@@ -21,6 +21,16 @@ const m3 = {
 
 export const tokens = m3
 
+/** M3 Expressive springs as CSS curves. Spatial for movement, effects for color and opacity. */
+export const motion = {
+  spatialFast: '350ms cubic-bezier(0.42, 1.67, 0.21, 0.90)',
+  spatialDefault: '500ms cubic-bezier(0.38, 1.21, 0.22, 1.00)',
+  effectsFast: '150ms cubic-bezier(0.31, 0.94, 0.34, 1.00)',
+  effectsDefault: '200ms cubic-bezier(0.34, 0.80, 0.34, 1.00)',
+}
+
+const focusRing = { outline: `3px solid ${m3.primary}`, outlineOffset: 2 }
+
 export const theme = createTheme({
   palette: {
     mode: 'light',
@@ -35,10 +45,11 @@ export const theme = createTheme({
     text: { primary: m3.onSurface, secondary: m3.onSurfaceVariant },
     divider: m3.outlineVariant,
   },
-  shape: { borderRadius: 16 },
+  // 1 so that borderRadius values in components read as pixels.
+  shape: { borderRadius: 1 },
   typography: {
     fontFamily: '"Roboto", system-ui, sans-serif',
-    h4: { fontSize: '1.75rem', lineHeight: 1.29, fontWeight: 400 },
+    h4: { fontSize: '1.75rem', lineHeight: 1.29, fontWeight: 500 },
     h5: { fontSize: '1.5rem', lineHeight: 1.33, fontWeight: 400 },
     h6: { fontSize: '1.125rem', fontWeight: 500 },
     body1: { fontSize: '1rem', lineHeight: 1.5, letterSpacing: '0.03em' },
@@ -46,15 +57,47 @@ export const theme = createTheme({
     button: { textTransform: 'none', fontWeight: 500, letterSpacing: '0.006em' },
   },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        html: { WebkitTextSizeAdjust: '100%' },
+        '@media (prefers-reduced-motion: reduce)': {
+          '*, *::before, *::after': {
+            animationDuration: '0.01ms !important',
+            transitionDuration: '0.01ms !important',
+          },
+        },
+      },
+    },
+    MuiButtonBase: {
+      styleOverrides: { root: { '&.Mui-focusVisible': focusRing } },
+    },
+    MuiIconButton: {
+      styleOverrides: { root: { width: 48, height: 48 } },
+    },
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: { borderRadius: 100, minHeight: 48, paddingInline: 24 },
+        root: {
+          borderRadius: 100,
+          minHeight: 56,
+          paddingInline: 24,
+          transition: `border-radius ${motion.spatialFast}, background-color ${motion.effectsDefault}`,
+          '&:active': { borderRadius: 16 },
+        },
       },
     },
     MuiChip: {
       styleOverrides: {
-        root: { borderRadius: 8, height: 40, fontSize: '0.875rem', fontWeight: 500 },
+        root: {
+          borderRadius: 24,
+          height: 'auto',
+          minHeight: 48,
+          paddingInline: 4,
+          fontSize: '0.875rem',
+          fontWeight: 500,
+          transition: `border-radius ${motion.spatialFast}, background-color ${motion.effectsDefault}`,
+        },
+        label: { whiteSpace: 'normal' },
       },
     },
     MuiCard: {

@@ -4,12 +4,15 @@ import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 import LinearProgress from '@mui/material/LinearProgress'
 import Typography from '@mui/material/Typography'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MIN_TOPICS, TOPIC_BY_ID, type Setup } from './data'
 import PriorityStep from './steps/PriorityStep'
 import ReadyStep from './steps/ReadyStep'
 import TimeStep from './steps/TimeStep'
 import TopicsStep from './steps/TopicsStep'
+import { tokens } from './theme'
+
+const FRAMED = '@media (min-width: 480px) and (min-height: 560px)'
 
 const STORAGE_KEY = 'morning-brief-setup-v1'
 const STEP_TITLES = ['Topics', 'Priorities', 'Time']
@@ -30,6 +33,40 @@ function loadSetup(): Setup {
   return { topics: [], minutes: null }
 }
 
+/** Full screen on a phone. On larger windows, a rounded phone outline for reviewing. */
+function PhoneFrame({ children }: { children: ReactNode }) {
+  return (
+    <Box
+      sx={{
+        height: '100dvh',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        [FRAMED]: { bgcolor: tokens.surfaceContainerHigh },
+      }}
+    >
+      <Box
+        sx={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          bgcolor: 'background.default',
+          [FRAMED]: {
+            width: 390,
+            height: 'min(844px, 100dvh - 32px)',
+            border: `10px solid ${tokens.onSurface}`,
+            borderRadius: '48px',
+          },
+        }}
+      >
+        {children}
+      </Box>
+    </Box>
+  )
+}
+
 export default function App() {
   const [setup, setSetup] = useState<Setup>(loadSetup)
   const [step, setStep] = useState(0) // 0-2 onboarding, 3 = ready
@@ -41,6 +78,19 @@ export default function App() {
       // Ignore: persistence is a convenience in this prototype.
     }
   }, [setup])
+
+  const mainRef = useRef<HTMLElement>(null)
+  const shownStep = useRef(step)
+
+  // On a step change, start at the top and move focus to the new heading for screen readers.
+  useEffect(() => {
+    if (shownStep.current === step) return
+    shownStep.current = step
+    mainRef.current?.scrollTo(0, 0)
+    const heading = mainRef.current?.querySelector('h1')
+    heading?.setAttribute('tabindex', '-1')
+    heading?.focus({ preventScroll: true })
+  }, [step])
 
   const isReady = step === STEP_TITLES.length
   const canContinue =
@@ -56,16 +106,7 @@ export default function App() {
   }
 
   return (
-    <Box
-      sx={{
-        maxWidth: 480,
-        mx: 'auto',
-        minHeight: '100dvh',
-        display: 'flex',
-        flexDirection: 'column',
-        bgcolor: 'background.default',
-      }}
-    >
+    <PhoneFrame>
       <Box component="header" sx={{ px: 1, pt: 1.5, pb: 1 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', minHeight: 48, gap: 0.5 }}>
           {step > 0 && (
@@ -73,20 +114,33 @@ export default function App() {
               <ArrowBack />
             </IconButton>
           )}
-          <Typography variant="body2" color="text.secondary" sx={{ pl: step > 0 ? 0 : 2 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ pl: step > 0 ? 0 : 2 }}>
             {isReady ? 'Morning Brief' : `Step ${step + 1} of ${STEP_TITLES.length} · ${STEP_TITLES[step]}`}
           </Typography>
         </Box>
         {!isReady && (
           <LinearProgress
+            aria-label="Setup progress"
             variant="determinate"
             value={((step + 1) / STEP_TITLES.length) * 100}
-            sx={{ mx: 2, mt: 0.5, height: 4, borderRadius: 2, bgcolor: 'secondary.light' }}
+            sx={{ mx: 2, mt: 0.5, height: 4, borderRadius: '2px', bgcolor: 'secondary.light' }}
           />
         )}
       </Box>
 
-      <Box component="main" sx={{ flex: 1, px: 3, pt: 3, pb: 4 }}>
+      <Box
+        component="main"
+        ref={mainRef}
+        sx={{
+          flex: 1,
+          minHeight: 0,
+          overflowY: 'auto',
+          px: { xs: 2, sm: 3 },
+          pt: 3,
+          pb: 4,
+          '& h1:focus': { outline: 'none' },
+        }}
+      >
         {step === 0 && <TopicsStep selected={setup.topics} onToggle={toggleTopic} />}
         {step === 1 && (
           <PriorityStep order={setup.topics} onChange={(topics) => setSetup((s) => ({ ...s, topics }))} />
@@ -100,8 +154,6 @@ export default function App() {
       <Box
         component="footer"
         sx={{
-          position: 'sticky',
-          bottom: 0,
           px: 3,
           py: 2,
           bgcolor: 'background.default',
@@ -126,6 +178,6 @@ export default function App() {
           </Button>
         )}
       </Box>
-    </Box>
+    </PhoneFrame>
   )
 }
