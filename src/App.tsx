@@ -6,6 +6,7 @@ import LinearProgress from '@mui/material/LinearProgress'
 import Typography from '@mui/material/Typography'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MIN_TOPICS, TOPIC_BY_ID, type Setup } from './data'
+import PlayerStep from './steps/PlayerStep'
 import PriorityStep from './steps/PriorityStep'
 import ReadyStep from './steps/ReadyStep'
 import TimeStep from './steps/TimeStep'
@@ -69,7 +70,7 @@ function PhoneFrame({ children }: { children: ReactNode }) {
 
 export default function App() {
   const [setup, setSetup] = useState<Setup>(loadSetup)
-  const [step, setStep] = useState(0) // 0-2 onboarding, 3 = ready
+  const [step, setStep] = useState(0) // 0-2 onboarding, 3 = ready, 4 = player
 
   useEffect(() => {
     try {
@@ -93,6 +94,7 @@ export default function App() {
   }, [step])
 
   const isReady = step === STEP_TITLES.length
+  const isPlayer = step === STEP_TITLES.length + 1
   const canContinue =
     (step === 0 && setup.topics.length >= MIN_TOPICS) ||
     step === 1 ||
@@ -115,10 +117,10 @@ export default function App() {
             </IconButton>
           )}
           <Typography variant="body2" color="textSecondary" sx={{ pl: step > 0 ? 0 : 2 }}>
-            {isReady ? 'Morning Brief' : `Step ${step + 1} of ${STEP_TITLES.length} · ${STEP_TITLES[step]}`}
+            {isReady || isPlayer ? 'Morning Brief' : `Step ${step + 1} of ${STEP_TITLES.length} · ${STEP_TITLES[step]}`}
           </Typography>
         </Box>
-        {!isReady && (
+        {!isReady && !isPlayer && (
           <LinearProgress
             aria-label="Setup progress"
             variant="determinate"
@@ -134,10 +136,9 @@ export default function App() {
         sx={{
           flex: 1,
           minHeight: 0,
-          overflowY: 'auto',
-          px: { xs: 2, sm: 3 },
-          pt: 3,
-          pb: 4,
+          ...(isPlayer
+            ? { display: 'flex', flexDirection: 'column' }
+            : { overflowY: 'auto', px: { xs: 2, sm: 3 }, pt: 3, pb: 4 }),
           '& h1:focus': { outline: 'none' },
         }}
       >
@@ -149,8 +150,10 @@ export default function App() {
           <TimeStep minutes={setup.minutes} onChange={(minutes) => setSetup((s) => ({ ...s, minutes }))} />
         )}
         {isReady && <ReadyStep setup={setup} />}
+        {isPlayer && <PlayerStep setup={setup} />}
       </Box>
 
+      {!isPlayer && (
       <Box
         component="footer"
         sx={{
@@ -163,9 +166,14 @@ export default function App() {
         }}
       >
         {isReady ? (
-          <Button variant="outlined" size="large" fullWidth onClick={() => setStep(0)}>
-            Edit my setup
-          </Button>
+          <>
+            <Button variant="contained" size="large" fullWidth onClick={() => setStep(step + 1)}>
+              Play my brief
+            </Button>
+            <Button variant="outlined" size="large" fullWidth onClick={() => setStep(0)}>
+              Edit my setup
+            </Button>
+          </>
         ) : (
           <Button
             variant="contained"
@@ -178,6 +186,7 @@ export default function App() {
           </Button>
         )}
       </Box>
+      )}
     </PhoneFrame>
   )
 }

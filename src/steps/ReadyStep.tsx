@@ -30,10 +30,10 @@ export default function ReadyStep({ setup }: { setup: Setup }) {
         <GraphicEq sx={{ fontSize: 48 }} />
       </Box>
       <Typography variant="h4" component="h1" gutterBottom>
-        You're all set
+        Your brief is ready
       </Typography>
       <Typography color="textSecondary" sx={{ mb: 3 }}>
-        Here's how your {total} minutes are split. This is a prototype, so there's no audio yet.
+        Here's how your {total} minutes are split. This is a prototype, so the brief is a sample with no audio yet.
       </Typography>
 
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>

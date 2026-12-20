@@ -103,6 +103,19 @@ export const PLACEHOLDER_SKIES: [string, string][] = [
   ['#d0bcff', '#7f67be'],
 ]
 
+/** The scene for a topic. Topics without one get a calm tonal card. */
+export function sceneFor(topic: { id: string }, index: number): Scene {
+  return (
+    SCENES[topic.id] ?? {
+      ink: '#21005d',
+      description: '',
+      sky: PLACEHOLDER_SKIES[index % PLACEHOLDER_SKIES.length],
+      glows: '',
+      art: () => '',
+    }
+  )
+}
+
 export function sceneSvg(id: string, scene: Scene) {
   const [top, bottom] = scene.sky
   return `<defs>

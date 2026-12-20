@@ -73,6 +73,23 @@ async function story({ page, still, gif, tap, drag, pause }) {
     await pause(600)
   })
   await still('4-ready')
+
+  // Only designs with a player have this button.
+  const play = button('Play my brief')
+  if (await play.count()) {
+    await tap(play)
+    await still('5-player')
+    await gif('play-and-skip', async () => {
+      await tap(button('Play'))
+      await pause(2500)
+      await tap(button('Next story'))
+      await pause(600)
+      await tap(button('Pause'))
+    })
+    await tap(button('Read the text'))
+    await pause(600)
+    await still('5b-player-text')
+  }
 }
 
 /** Draft pages: one still per card, named after its figure caption. */

@@ -3,7 +3,8 @@ import Box from '@mui/material/Box'
 import ButtonBase from '@mui/material/ButtonBase'
 import Typography from '@mui/material/Typography'
 import type { Topic } from '../data'
-import { H, PLACEHOLDER_SKIES, SCENES, W, sceneSvg } from '../cards/art'
+import { H, W, sceneFor } from '../cards/art'
+import TopicArt from '../cards/TopicArt'
 import { motion } from '../theme'
 
 type Props = {
@@ -16,15 +17,7 @@ type Props = {
 export const CARD_WIDTH = 232
 
 export default function TopicCard({ topic, index, selected, onToggle }: Props) {
-  const scene = SCENES[topic.id] ?? {
-    ink: '#21005d',
-    description: '',
-    sky: PLACEHOLDER_SKIES[index % PLACEHOLDER_SKIES.length],
-    glows: '',
-    art: () => '',
-  }
-  const Icon = topic.icon
-  const hasScene = topic.id in SCENES
+  const scene = sceneFor(topic, index)
   return (
     <ButtonBase
       onClick={onToggle}
@@ -54,17 +47,7 @@ export default function TopicCard({ topic, index, selected, onToggle }: Props) {
         '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
       }}
     >
-      <Box
-        component="svg"
-        viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden
-        sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-        dangerouslySetInnerHTML={{ __html: sceneSvg(topic.id, scene) }}
-      />
-      {!hasScene && (
-        <Icon aria-hidden sx={{ position: 'absolute', right: 20, bottom: 24, fontSize: 72, color: scene.ink, opacity: 0.35 }} />
-      )}
+      <TopicArt topic={topic} index={index} />
       <Box sx={{ position: 'absolute', top: 20, left: 20, right: 64, color: scene.ink }}>
         <Typography variant="h5" component="span" sx={{ display: 'block', fontWeight: 500, lineHeight: 1.2 }}>
           {topic.label}
