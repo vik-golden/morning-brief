@@ -4,5 +4,7 @@
   { "folder": "03-silhouette-cards", "ref": "9af96ef", "page": "explorations/silhouette-cards/" },
   { "folder": "04-tonal-silhouettes", "ref": "c4e539c", "page": "explorations/silhouette-cards/" },
   { "folder": "05-topic-carousel", "ref": "44d0410" },
-  { "folder": "06-player", "ref": "82a9a0b" }
+  { "folder": "06-player", "ref": "82a9a0b" },
+  { "folder": "07-your-mix-cards", "ref": "working" },
+  { "folder": "07-your-mix-cards", "ref": "working", "page": "explorations/mix-cards/" }
 ]

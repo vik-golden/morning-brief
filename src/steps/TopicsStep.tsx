@@ -34,11 +34,10 @@ export default function TopicsStep({ selected, onToggle }: Props) {
           pb: 2,
         }}
       >
-        {TOPICS.map((topic, i) => (
+        {TOPICS.map((topic) => (
           <TopicCard
             key={topic.id}
             topic={topic}
-            index={i}
             selected={selected.includes(topic.id)}
             onToggle={() => onToggle(topic.id)}
           />

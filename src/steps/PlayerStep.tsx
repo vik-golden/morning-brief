@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { buildBrief, formatClock } from '../brief'
 import TopicArt from '../cards/TopicArt'
-import { TOPIC_BY_ID, TOPICS, type Setup } from '../data'
+import { TOPIC_BY_ID, type Setup } from '../data'
 import { motion } from '../theme'
 
 const SEEK_SECONDS = 15
@@ -80,7 +80,6 @@ export default function PlayerStep({ setup }: { setup: Setup }) {
     }
   }, [story, topic.label, playing, toggle, previous, next, seek, elapsed])
 
-  const topicIndex = TOPICS.findIndex((t) => t.id === topic.id)
   const playLabel = finished ? 'Play again' : playing ? 'Pause' : 'Play'
 
   return (
@@ -96,7 +95,7 @@ export default function PlayerStep({ setup }: { setup: Setup }) {
             '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
           }}
         >
-          <TopicArt topic={topic} index={topicIndex} iconSize={96} />
+          <TopicArt topic={topic} wide />
         </Box>
 
         <Typography variant="body2" color="textSecondary" sx={{ mt: 3 }}>

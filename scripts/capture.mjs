@@ -97,7 +97,8 @@ async function cards({ page, outDir }) {
   const figures = await page.locator('figure').all()
   for (const [i, figure] of figures.entries()) {
     const caption = (await figure.locator('b').textContent()) ?? `card ${i + 1}`
-    const topic = (await figure.locator('xpath=ancestor::section//h2').textContent()) ?? ''
+    const heading = figure.locator('xpath=ancestor::section//h2')
+    const topic = (await heading.count()) ? await heading.textContent() : 'card'
     const name = `${topic}-${caption}`.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     await figure.locator('.card').screenshot({ path: path.join(outDir, `${name}.png`) })
   }

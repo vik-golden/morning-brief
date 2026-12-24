@@ -27,7 +27,7 @@ export function buildBrief(setup: Setup): Story[] {
     return {
       topicId: id,
       rank: i + 1,
-      title: `A sample story about ${label.toLowerCase()}`,
+      title: `A sample story about ${label.toLowerCase().replace(/\bai\b/, 'AI')}`,
       source: 'Sample source',
       why: `You ranked ${label} ${ORDINALS[i] ?? `number ${i + 1}`}`,
       text: `This is a sample story for ${label}. In a real brief, you would hear a short summary here. The source would be named out loud, and the original would be one tap away.`,

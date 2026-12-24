@@ -18,3 +18,7 @@ and remixed, not the original work.
 | phone-call.svg | 1:8 |
 | laptop.svg | 1:7 |
 | hand-on-head.svg | 1:62 |
+| arms-raised.svg | 1:185 |
+| woman-laptop.svg | 1:36 |
+| hand-out.svg | 1:43 |
+| hand-raised.svg | 1:45 |

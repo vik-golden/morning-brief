@@ -1,32 +1,21 @@
 import type { SvgIconComponent } from '@mui/icons-material'
-import AccountBalanceOutlined from '@mui/icons-material/AccountBalanceOutlined'
 import BiotechOutlined from '@mui/icons-material/BiotechOutlined'
-import BrushOutlined from '@mui/icons-material/BrushOutlined'
-import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined'
-import LocationCityOutlined from '@mui/icons-material/LocationCityOutlined'
 import MemoryOutlined from '@mui/icons-material/MemoryOutlined'
-import MovieOutlined from '@mui/icons-material/MovieOutlined'
 import NewspaperOutlined from '@mui/icons-material/NewspaperOutlined'
-import PublicOutlined from '@mui/icons-material/PublicOutlined'
 import ShowChartOutlined from '@mui/icons-material/ShowChartOutlined'
 import SportsSoccerOutlined from '@mui/icons-material/SportsSoccerOutlined'
 import WbSunnyOutlined from '@mui/icons-material/WbSunnyOutlined'
 
 export type Topic = { id: string; label: string; icon: SvgIconComponent }
 
+/** The six topics in the first release. */
 export const TOPICS: Topic[] = [
   { id: 'top', label: 'Top stories', icon: NewspaperOutlined },
-  { id: 'world', label: 'World', icon: PublicOutlined },
   { id: 'business', label: 'Business & markets', icon: ShowChartOutlined },
   { id: 'tech', label: 'Technology & AI', icon: MemoryOutlined },
   { id: 'science', label: 'Science & health', icon: BiotechOutlined },
   { id: 'sports', label: 'Sports', icon: SportsSoccerOutlined },
-  { id: 'entertainment', label: 'Entertainment', icon: MovieOutlined },
-  { id: 'culture', label: 'Culture & arts', icon: BrushOutlined },
-  { id: 'policy', label: 'Politics & policy', icon: AccountBalanceOutlined },
-  { id: 'local', label: 'Local news', icon: LocationCityOutlined },
   { id: 'weather', label: 'Weather', icon: WbSunnyOutlined },
-  { id: 'traffic', label: 'Commute & traffic', icon: DirectionsCarOutlined },
 ]
 
 export const TOPIC_BY_ID = Object.fromEntries(TOPICS.map((t) => [t.id, t])) as Record<
