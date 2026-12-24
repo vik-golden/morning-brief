@@ -1,7 +1,7 @@
 # 07. Your mix cards
 
 Date: 2026-12-24
-Commit: not yet committed
+Commit: 6b3b516
 
 > Drafted by Claude from our working session. Rewrite in your own words.
 
